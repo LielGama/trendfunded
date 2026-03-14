@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funded in 30 Days — Trendfunded Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #F5C842;
+    --gold-dark: #C9A020;
+    --green: #00E676;
+    --green-dark: #00C853;
+    --bg: #080C10;
+    --bg2: #0D1117;
+    --bg3: #141A22;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0F4F8;
+    --muted: #8A96A4;
+    --danger: #FF4D4D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,12,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #000;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 100px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 8px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 17px;
+    color: #9AAAB8;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-desc strong { color: #fff; }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 17px;
+    padding: 16px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    box-shadow: 0 0 40px rgba(245,200,66,0.25);
+  }
+  .btn-primary:hover {
+    background: #FFD740;
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(245,200,66,0.4);
+  }
+
+  .btn-arrow { font-size: 20px; }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-note::before {
+    content: '🔒';
+    font-size: 12px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+    text-align: center;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: 1.5px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* PAIN SECTION */
+  .pain-section { background: var(--bg2); }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .pain-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .pain-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pain-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* WHAT YOU GET */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .module-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .module-card:hover {
+    border-color: rgba(245,200,66,0.3);
+    transform: translateY(-3px);
+  }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(245,200,66,0.15);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .module-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .module-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .module-card ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .module-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* PROOF */
+  .proof-section { background: var(--bg2); }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .proof-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .proof-result {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--green);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .proof-pair {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .proof-bar-bg {
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .proof-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .proof-tag {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* WHAT'S INCLUDED */
+  .included-section {}
+
+  .included-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+
+  .included-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+
+  .check-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(0,230,118,0.12);
+    border: 1px solid rgba(0,230,118,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .included-item span {
+    font-size: 15px;
+    font-weight: 500;
+    color: #dce6f0;
+  }
+
+  .included-item .badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.2);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* PRICING */
+  .pricing-section { background: var(--bg2); text-align: center; }
+
+  .price-card {
+    max-width: 440px;
+    margin: 48px auto 0;
+    background: var(--bg3);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 16px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(circle, rgba(245,200,66,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .price-tag-label {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .price-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .price-was {
+    font-size: 16px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 6px;
+  }
+
+  .price-save {
+    display: inline-block;
+    background: rgba(0,230,118,0.1);
+    border: 1px solid rgba(0,230,118,0.2);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .price-features {
+    list-style: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #c8d4de;
+  }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .btn-cta-big {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    box-shadow: 0 0 40px rgba(245,200,66,0.2);
+  }
+  .btn-cta-big:hover {
+    background: #FFD740;
+    box-shadow: 0 0 60px rgba(245,200,66,0.4);
+  }
+
+  .price-guarantee {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* FAQ */
+  .faq-section {}
+
+  .faq-grid {
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .faq-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 18px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .faq-q:hover { background: rgba(255,255,255,0.03); }
+
+  .faq-icon {
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    padding: 0 20px;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 0 20px 18px;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 40px 5%;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .footer-disclaimer {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* URGENCY BAR */
+  .urgency-bar {
+    background: var(--gold);
+    color: #000;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 99;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 LIMITED SPOTS — Join 500+ Traders Who Got Funded Using This System
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Trendfunded Pro</div>
+  <a href="#join" class="nav-cta">Join Free Telegram →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">The #1 Prop Firm Passing System</div>
+  <h1>Get Funded<br><span>in 30 Days</span></h1>
+  <p class="hero-sub">The exact MT5 system that passes FTMO & funded challenges</p>
+  <p class="hero-desc">
+    Stop failing prop firm challenges. Learn the <strong>step-by-step risk management system</strong> used by funded traders — powered by the Trendfunded Pro indicator.
+  </p>
+  <div class="hero-cta-group">
+    <a href="#join" class="btn-primary">
+      Get Free Access Now <span class="btn-arrow">→</span>
+    </a>
+    <span class="hero-note">No credit card required. Join our free Telegram community.</span>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Traders Trained</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">87%</div>
+    <div class="stat-label">Challenge Pass Rate</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30</div>
+    <div class="stat-label">Days Average</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$50</div>
+    <div class="stat-label">Full System Price</div>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="pain-section">
+  <span class="section-tag">Sound familiar?</span>
+  <h2 class="section-title">Why Most Traders Keep Failing</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">💸</div>
+      <div>
+        <h3>Blowing the daily loss limit</h3>
+        <p>One bad trade wipes your challenge — because nobody taught you proper position sizing.</p>
+      </div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📉</div>
+      <div>
+        <h3>No consistent strategy</h3>
+        <p>Random entries, random exits. Without a system, you're gambling — not trading.</p>
+      </div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">😤</div>
+      <div>
+        <h3>Revenge trading after losses</h3>
+        <p>Emotion takes over, you overtrade, and one bad day ends your entire challenge.</p>
+      </div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🚫</div>
+      <div>
+        <h3>Breaking firm rules by accident</h3>
+        <p>News trading bans, consistency rules, max drawdown — failing from confusion, not skill.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE MODULES -->
+<section>
+  <span class="section-tag">The System</span>
+  <h2 class="section-title">What You'll Learn</h2>
+  <p class="section-desc">A complete step-by-step blueprint — from challenge rules to getting your first payout.</p>
+  <div class="modules-grid">
+    <div class="module-card">
+      <div class="module-num">01</div>
+      <h3>Understanding the Challenge</h3>
+      <ul>
+        <li>FTMO, FundingPips & top firm rules decoded</li>
+        <li>Profit targets vs drawdown limits</li>
+        <li>Consistency rule explained simply</li>
+        <li>News trading — what's allowed, what isn't</li>
+      </ul>
+    </div>
+    <div class="module-card">
+      <div class="module-num">02</div>
+      <h3>Risk Management System</h3>
+      <ul>
+        <li>Position sizing calculator for any account</li>
+        <li>How to never hit the daily loss limit</li>
+        <li>Max drawdown protection rules</li>
+        <li>Risk per trade formula that works</li>
+      </ul>
+    </div>
+    <div class="module-card">
+      <div class="module-num">03</div>
+      <h3>The Passing Strategy</h3>
+      <ul>
+        <li>Best pairs to trade during a challenge</li>
+        <li>Optimal trading sessions (London/NY)</li>
+        <li>Trendfunded Pro signal entries & exits</li>
+        <li>How to hit targets without rushing</li>
+      </ul>
+    </div>
+    <div class="module-card">
+      <div class="module-num">04</div>
+      <h3>Psychology & Discipline</h3>
+      <ul>
+        <li>What to do after a losing day</li>
+        <li>Avoiding revenge trading triggers</li>
+        <li>Daily routine during a challenge</li>
+        <li>Staying consistent under pressure</li>
+      </ul>
+    </div>
+    <div class="module-card">
+      <div class="module-num">05</div>
+      <h3>Choosing the Right Prop Firm</h3>
+      <ul>
+        <li>FTMO vs FundingPips vs others compared</li>
+        <li>Red flags — firms that don't pay out</li>
+        <li>Best firms for beginners in 2026</li>
+        <li>How to vet a firm before buying</li>
+      </ul>
+    </div>
+    <div class="module-card">
+      <div class="module-num">06</div>
+      <h3>Live Trade Walkthroughs</h3>
+      <ul>
+        <li>Real challenge trades recorded live</li>
+        <li>Trendfunded Pro signals in action</li>
+        <li>Entry, SL & TP placement on MT5</li>
+        <li>Week-by-week challenge breakdown</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof-section">
+  <span class="section-tag">Real Results</span>
+  <h2 class="section-title">The Numbers Don't Lie</h2>
+  <p class="section-desc">Trades taken using the Trendfunded Pro indicator during a live prop firm challenge.</p>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-result">+187 pips</div>
+      <div class="proof-pair">XAUUSD · London Session</div>
+      <div class="proof-bar-bg"><div class="proof-bar-fill" style="width: 94%"></div></div>
+      <div class="proof-tag">Win — Challenge Day 4</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-result">+142 pips</div>
+      <div class="proof-pair">EURUSD · NY Open</div>
+      <div class="proof-bar-bg"><div class="proof-bar-fill" style="width: 71%"></div></div>
+      <div class="proof-tag">Win — Challenge Day 7</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-result">+210 pips</div>
+      <div class="proof-pair">GBPUSD · London Close</div>
+      <div class="proof-bar-bg"><div class="proof-bar-fill" style="width: 100%"></div></div>
+      <div class="proof-tag">Win — Challenge Day 11</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-result">+96 pips</div>
+      <div class="proof-pair">USDJPY · Asian Session</div>
+      <div class="proof-bar-bg"><div class="proof-bar-fill" style="width: 48%"></div></div>
+      <div class="proof-tag">Win — Challenge Day 14</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="included-section">
+  <span class="section-tag">Everything included</span>
+  <h2 class="section-title">Your Complete Package</h2>
+  <p class="section-desc">One purchase. Everything you need to get funded.</p>
+  <div class="included-list">
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Funded in 30 Days — Full Video Course</span>
+      <div class="badge">Core</div>
+    </div>
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Trendfunded Pro Indicator (MT4 + MT5)</span>
+      <div class="badge">$50 Value</div>
+    </div>
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Prop Firm Rules Cheat Sheet PDF</span>
+      <div class="badge">Free</div>
+    </div>
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Position Size Calculator Spreadsheet</span>
+      <div class="badge">Free</div>
+    </div>
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Private Telegram Community Access</span>
+      <div class="badge">Ongoing</div>
+    </div>
+    <div class="included-item">
+      <div class="check-circle">✓</div>
+      <span>Daily Trade Setups & Signal Alerts</span>
+      <div class="badge">Ongoing</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="join">
+  <span class="section-tag">Get Started Today</span>
+  <h2 class="section-title">One Simple Price</h2>
+  <div class="price-card">
+    <div class="price-tag-label">Most Popular</div>
+    <h2>Full Bundle</h2>
+    <p class="price-was">Was $297</p>
+    <div class="price-amount">$197</div>
+    <div class="price-save">You save $100 — Limited Time</div>
+    <ul class="price-features">
+      <li>Full video course (6 modules)</li>
+      <li>Trendfunded Pro Indicator for MT4/MT5</li>
+      <li>Prop firm cheat sheet PDF</li>
+      <li>Position size calculator</li>
+      <li>Private Telegram community</li>
+      <li>Daily trade setups & alerts</li>
+      <li>Lifetime access — no monthly fees</li>
+    </ul>
+    <a href="https://t.me/YOUR_TELEGRAM_LINK" class="btn-cta-big">Join Telegram & Get Access →</a>
+    <p class="price-guarantee">🔒 Secure checkout · Instant access after payment</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <span class="section-tag">Got Questions?</span>
+  <h2 class="section-title">FAQ</h2>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q">Do I need trading experience to join? <span class="faq-icon">+</span></div>
+      <div class="faq-a">No. The course is designed for traders at all levels. We start from the basics of prop firm rules and build up to advanced strategy. If you know how to open a trade on MT4/MT5, you're ready.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Which prop firms does this work with? <span class="faq-icon">+</span></div>
+      <div class="faq-a">The system is designed primarily for FTMO and FundingPips, but the risk management principles apply to virtually any prop firm challenge — including The Funded Trader, MyForexFunds alternatives, and others.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How is the indicator delivered? <span class="faq-icon">+</span></div>
+      <div class="faq-a">After purchase, you receive the Trendfunded Pro indicator file via our Telegram group along with step-by-step installation instructions for both MT4 and MT5. Setup takes less than 5 minutes.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I fail my first challenge? <span class="faq-icon">+</span></div>
+      <div class="faq-a">It happens — even funded traders fail challenges. That's why our Telegram community is active daily. Post your trades, get feedback, and retry with the same system. Most students pass within their first or second attempt.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this a signal service? <span class="faq-icon">+</span></div>
+      <div class="faq-a">No. This is an education course + trading tool. You learn a complete system and make your own trading decisions. We share daily setups as educational examples, not as financial advice.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Trendfunded Pro</div>
+  <p class="footer-disclaimer">
+    Trading forex and financial instruments involves significant risk of loss and is not suitable for all investors. Past performance is not indicative of future results. This course is for educational purposes only and does not constitute financial advice. Always trade responsibly and only risk capital you can afford to lose.
+  </p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
